@@ -1,27 +1,43 @@
 {
-  "name": "2lnk",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "name": "2lnk",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "SKIP_ENV_VALIDATION=true next build",
+        "start": "next start",
+        "lint": "eslint"
+    },
+    "dependencies": {
+        "@heroui/react": "^2.8.8",
+        "@prisma/adapter-pg": "^7.3.0",
+        "@prisma/client": "^7.3.0",
+        "@wojtekmaj/react-recaptcha-v3": "^0.1.4",
+        "argon2": "^0.44.0",
+        "dotenv": "^17.2.3",
+        "framer-motion": "^12.29.2",
+        "next": "16.1.6",
+        "next-themes": "^0.4.6",
+        "pg": "^8.18.0",
+        "react": "19.2.3",
+        "react-dom": "19.2.3",
+        "zod": "^4.3.6"
+    },
+    "devDependencies": {
+        "@tailwindcss/postcss": "^4",
+        "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+        "@types/node": "^20.19.30",
+        "@types/pg": "^8.16.0",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "babel-plugin-react-compiler": "1.0.0",
+        "eslint": "^9",
+        "eslint-config-next": "16.1.6",
+        "eslint-config-prettier": "^10.1.8",
+        "prettier": "^3.8.1",
+        "prettier-plugin-tailwindcss": "^0.7.2",
+        "prisma": "^7.3.0",
+        "tailwindcss": "^4",
+        "typescript": "^5"
+    }
 }

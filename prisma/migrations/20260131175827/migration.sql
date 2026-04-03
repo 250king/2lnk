@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Log" ALTER COLUMN "country" DROP NOT NULL,
+ALTER COLUMN "city" DROP NOT NULL;
