@@ -1,9 +1,6 @@
 'use client';
 import { verifyPassword } from '@/action/password';
-import { Button } from '@heroui/button';
-import { Card, CardBody, CardFooter, CardHeader } from '@heroui/card';
-import { Input } from '@heroui/input';
-import { addToast } from '@heroui/toast';
+import { Button, Card, Input, Label, Spinner, TextField, toast } from '@heroui/react';
 import { ReCaptchaProvider, useGoogleReCaptcha } from '@wojtekmaj/react-recaptcha-v3';
 import { useRouter } from 'next/navigation';
 import React from 'react';
@@ -22,20 +19,16 @@ const Component = ({ slug }: { slug: string }) => {
         const password = btoa(data.get('password') as string);
         setLoading(true);
         if (!executeRecaptcha) {
-            addToast({
-                title: '错误',
+            toast.danger('错误', {
                 description: '无法执行reCAPTCHA，请稍后再试或刷新页面。',
-                color: 'danger',
             });
             setLoading(false);
             return;
         }
         const token = await executeRecaptcha('password_protect');
         if (!token) {
-            addToast({
-                title: '错误',
+            toast.danger('错误', {
                 description: '无法执行reCAPTCHA，请稍后再试或刷新页面。',
-                color: 'danger',
             });
             setLoading(false);
             return;
@@ -44,10 +37,8 @@ const Component = ({ slug }: { slug: string }) => {
         if (res.url) {
             router.replace(res.url);
         } else {
-            addToast({
-                title: '错误',
+            toast.danger('错误', {
                 description: res.message || '发生未知错误，请稍后再试。',
-                color: 'danger',
             });
         }
         setLoading(false);
@@ -56,24 +47,31 @@ const Component = ({ slug }: { slug: string }) => {
     return (
         <Card className="w-full max-w-sm shadow-lg">
             <form onSubmit={onSubmit}>
-                <CardHeader className="flex flex-col gap-1">
-                    <h1 className="text-lg font-bold">该链接受到密码保护</h1>
-                </CardHeader>
-                <CardBody>
-                    <Input label="密码" name="password" type="password" className="mt-4" disabled={loading} required />
-                </CardBody>
-                <CardFooter className="justify-end">
+                <Card.Header className="flex flex-col gap-1">
+                    <Card.Title className="text-lg">该链接受到密码保护</Card.Title>
+                </Card.Header>
+                <Card.Content>
+                    <TextField fullWidth className="mt-4" isDisabled={loading} isRequired name="password" type="password">
+                        <Label>密码</Label>
+                        <Input fullWidth />
+                    </TextField>
+                </Card.Content>
+                <Card.Footer className="justify-end">
                     <Button
-                        color="primary"
                         size="sm"
-                        variant="flat"
+                        variant="tertiary"
                         type="submit"
-                        isLoading={loading}
-                        disabled={loading}
+                        isDisabled={loading}
+                        isPending={loading}
                     >
-                        继续
+                        {({ isPending }) => (
+                            <>
+                                {isPending && <Spinner color="current" size="sm" />}
+                                继续
+                            </>
+                        )}
                     </Button>
-                </CardFooter>
+                </Card.Footer>
             </form>
         </Card>
     );

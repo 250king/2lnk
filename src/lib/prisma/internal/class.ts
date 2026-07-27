@@ -17,18 +17,26 @@ import type * as Prisma from "./prismaNamespace"
 
 const config: runtime.GetPrismaClientConfig = {
   "previewFeatures": [],
-  "clientVersion": "7.3.0",
-  "engineVersion": "9d6ad21cbbceab97458517b147a6a09ff43aa735",
+  "clientVersion": "7.9.1",
+  "engineVersion": "e922089b7d7502aff4249d5da3420f6fa55fc6ad",
   "activeProvider": "postgresql",
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/lib/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Link {\n  id        String    @id @default(cuid(2))\n  userId    Int\n  url       String\n  slug      String    @unique\n  password  String?   @unique\n  createdAt DateTime  @default(now())\n  expiresAt DateTime?\n  logs      Log[]\n}\n\nmodel Log {\n  id        Int      @id @default(autoincrement())\n  linkId    String\n  country   String?\n  city      String?\n  ipAddress String\n  userAgent String\n  createdAt DateTime @default(now())\n  link      Link     @relation(fields: [linkId], references: [id])\n}\n",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/lib/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Link {\n  id        String    @id @default(cuid(2))\n  userId    String\n  url       String\n  slug      String    @unique\n  password  String?   @unique\n  createdAt DateTime  @default(now())\n  expiresAt DateTime?\n  logs      Log[]\n}\n\nmodel Log {\n  id        Int      @id @default(autoincrement())\n  linkId    String\n  country   String?\n  city      String?\n  ipAddress String\n  userAgent String\n  createdAt DateTime @default(now())\n  link      Link     @relation(fields: [linkId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
     "types": {}
+  },
+  "parameterizationSchema": {
+    "strings": [],
+    "graph": ""
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Link\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"url\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"slug\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"logs\",\"kind\":\"object\",\"type\":\"Log\",\"relationName\":\"LinkToLog\"}],\"dbName\":null},\"Log\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"linkId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"country\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"city\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"ipAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userAgent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"link\",\"kind\":\"object\",\"type\":\"Link\",\"relationName\":\"LinkToLog\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Link\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"url\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"slug\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"logs\",\"kind\":\"object\",\"type\":\"Log\",\"relationName\":\"LinkToLog\"}],\"dbName\":null},\"Log\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"linkId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"country\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"city\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"ipAddress\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"userAgent\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"link\",\"kind\":\"object\",\"type\":\"Link\",\"relationName\":\"LinkToLog\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.parameterizationSchema = {
+  strings: JSON.parse("[\"where\",\"orderBy\",\"cursor\",\"link\",\"logs\",\"_count\",\"Link.findUnique\",\"Link.findUniqueOrThrow\",\"Link.findFirst\",\"Link.findFirstOrThrow\",\"Link.findMany\",\"data\",\"Link.createOne\",\"Link.createMany\",\"Link.createManyAndReturn\",\"Link.updateOne\",\"Link.updateMany\",\"Link.updateManyAndReturn\",\"create\",\"update\",\"Link.upsertOne\",\"Link.deleteOne\",\"Link.deleteMany\",\"having\",\"_min\",\"_max\",\"Link.groupBy\",\"Link.aggregate\",\"Log.findUnique\",\"Log.findUniqueOrThrow\",\"Log.findFirst\",\"Log.findFirstOrThrow\",\"Log.findMany\",\"Log.createOne\",\"Log.createMany\",\"Log.createManyAndReturn\",\"Log.updateOne\",\"Log.updateMany\",\"Log.updateManyAndReturn\",\"Log.upsertOne\",\"Log.deleteOne\",\"Log.deleteMany\",\"_avg\",\"_sum\",\"Log.groupBy\",\"Log.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"linkId\",\"country\",\"city\",\"ipAddress\",\"userAgent\",\"createdAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"userId\",\"url\",\"slug\",\"password\",\"expiresAt\",\"every\",\"some\",\"none\",\"is\",\"isNot\",\"connectOrCreate\",\"upsert\",\"createMany\",\"set\",\"disconnect\",\"delete\",\"connect\",\"updateMany\",\"deleteMany\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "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-ACAYAAA_ACAZAAA_ACA4AQAAAAE5AQAAAAU6AQAAAAU7AQAAAAE8AQAAAAE9AQAAAAE-AQAAAAE_AQA9ACFAAQAAAAFBAQAAAAFCAQAAAAELBQAAOwAgGAAAPAAgGQAAPAAgOEAAAAABOUAAAAAEOkAAAAAEO0AAAAABPEAAAAABPUAAAAABPkAAAAABP0AAOgAhCwUAADsAIBgAADwAIBkAADwAIDhAAAAAATlAAAAABDpAAAAABDtAAAAAATxAAAAAAT1AAAAAAT5AAAAAAT9AADoAIQg4AgAAAAE5AgAAAAQ6AgAAAAQ7AgAAAAE8AgAAAAE9AgAAAAE-AgAAAAE_AgA7ACEIOEAAAAABOUAAAAAEOkAAAAAEO0AAAAABPEAAAAABPUAAAAABPkAAAAABP0AAPAAhDgUAAD4AIBgAAD8AIBkAAD8AIDgBAAAAATkBAAAABToBAAAABTsBAAAAATwBAAAAAT0BAAAAAT4BAAAAAT8BAD0AIUABAAAAAUEBAAAAAUIBAAAAAQg4AgAAAAE5AgAAAAU6AgAAAAU7AgAAAAE8AgAAAAE9AgAAAAE-AgAAAAE_AgA-ACELOAEAAAABOQEAAAAFOgEAAAAFOwEAAAABPAEAAAABPQEAAAABPgEAAAABPwEAPwAhQAEAAAABQQEAAAABQgEAAAABDgUAADsAIBgAAEEAIBkAAEEAIDgBAAAAATkBAAAABDoBAAAABDsBAAAAATwBAAAAAT0BAAAAAT4BAAAAAT8BAEAAIUABAAAAAUEBAAAAAUIBAAAAAQs4AQAAAAE5AQAAAAQ6AQAAAAQ7AQAAAAE8AQAAAAE9AQAAAAE-AQAAAAE_AQBBACFAAQAAAAFBAQAAAAFCAQAAAAENBQAAOwAgGAAAOwAgGQAAOwAgKgAAQwAgKwAAOwAgOAIAAAABOQIAAAAEOgIAAAAEOwIAAAABPAIAAAABPQIAAAABPgIAAAABPwIAQgAhCDgIAAAAATkIAAAABDoIAAAABDsIAAAAATwIAAAAAT0IAAAAAT4IAAAAAT8IAEMAIQouAABEADAvAAAcABAwAABEADAxAQA3ACE3QAA5ACFDAQA3ACFEAQA3ACFFAQA3ACFGAQA4ACFHQABFACELBQAAPgAgGAAARwAgGQAARwAgOEAAAAABOUAAAAAFOkAAAAAFO0AAAAABPEAAAAABPUAAAAABPkAAAAABP0AARgAhCwUAAD4AIBgAAEcAIBkAAEcAIDhAAAAAATlAAAAABTpAAAAABTtAAAAAATxAAAAAAT1AAAAAAT5AAAAAAT9AAEYAIQg4QAAAAAE5QAAAAAU6QAAAAAU7QAAAAAE8QAAAAAE9QAAAAAE-QAAAAAE_QABHACELBAAATQAgLgAASAAwLwAACQAQMAAASAAwMQEASQAhN0AASwAhQwEASQAhRAEASQAhRQEASQAhRgEASgAhR0AATAAhCzgBAAAAATkBAAAABDoBAAAABDsBAAAAATwBAAAAAT0BAAAAAT4BAAAAAT8BAEEAIUABAAAAAUEBAAAAAUIBAAAAAQs4AQAAAAE5AQAAAAU6AQAAAAU7AQAAAAE8AQAAAAE9AQAAAAE-AQAAAAE_AQA_ACFAAQAAAAFBAQAAAAFCAQAAAAEIOEAAAAABOUAAAAAEOkAAAAAEO0AAAAABPEAAAAABPUAAAAABPkAAAAABP0AAPAAhCDhAAAAAATlAAAAABTpAAAAABTtAAAAAATxAAAAAAT1AAAAAAT5AAAAAAT9AAEcAIQNIAAADACBJAAADACBKAAADACALAwAATwAgLgAATgAwLwAAAwAQMAAATgAwMQIAUAAhMgEASQAhMwEASgAhNAEASgAhNQEASQAhNgEASQAhN0AASwAhDQQAAE0AIC4AAEgAMC8AAAkAEDAAAEgAMDEBAEkAITdAAEsAIUMBAEkAIUQBAEkAIUUBAEkAIUYBAEoAIUdAAEwAIUsAAAkAIEwAAAkAIAg4AgAAAAE5AgAAAAQ6AgAAAAQ7AgAAAAE8AgAAAAE9AgAAAAE-AgAAAAE_AgA7ACEAAAAAAAABUAEAAAABAVABAAAAAQFQQAAAAAEFUAIAAAABVgIAAAABVwIAAAABWAIAAAABWQIAAAABBRIAAHIAIBMAAHUAIE0AAHMAIE4AAHQAIFMAAAEAIAMSAAByACBNAABzACBTAAABACAAAAABUEAAAAABCxIAAGIAMBMAAGcAME0AAGMAME4AAGQAME8AAGUAIFAAAGYAMFEAAGYAMFIAAGYAMFMAAGYAMFQAAGgAMFUAAGkAMAYxAgAAAAEzAQAAAAE0AQAAAAE1AQAAAAE2AQAAAAE3QAAAAAECAAAABQAgEgAAbQAgAwAAAAUAIBIAAG0AIBMAAGwAIAELAABxADALAwAATwAgLgAATgAwLwAAAwAQMAAATgAwMQIAAAABMgEASQAhMwEASgAhNAEASgAhNQEASQAhNgEASQAhN0AASwAhAgAAAAUAIAsAAGwAIAIAAABqACALAABrACAKLgAAaQAwLwAAagAQMAAAaQAwMQIAUAAhMgEASQAhMwEASgAhNAEASgAhNQEASQAhNgEASQAhN0AASwAhCi4AAGkAMC8AAGoAEDAAAGkAMDECAFAAITIBAEkAITMBAEoAITQBAEoAITUBAEkAITYBAEkAITdAAEsAIQYxAgBaACEzAQBXACE0AQBXACE1AQBYACE2AQBYACE3QABZACEGMQIAWgAhMwEAVwAhNAEAVwAhNQEAWAAhNgEAWAAhN0AAWQAhBjECAAAAATMBAAAAATQBAAAAATUBAAAAATYBAAAAATdAAAAAAQQSAABiADBNAABjADBPAABlACBTAABmADAAAwQAAG8AIEYAAFEAIEcAAFEAIAYxAgAAAAEzAQAAAAE0AQAAAAE1AQAAAAE2AQAAAAE3QAAAAAEHMQEAAAABN0AAAAABQwEAAAABRAEAAAABRQEAAAABRgEAAAABR0AAAAABAgAAAAEAIBIAAHIAIAMAAAAJACASAAByACATAAB2ACAJAAAACQAgCwAAdgAgMQEAWAAhN0AAWQAhQwEAWAAhRAEAWAAhRQEAWAAhRgEAVwAhR0AAYAAhBzEBAFgAITdAAFkAIUMBAFgAIUQBAFgAIUUBAFgAIUYBAFcAIUdAAGAAIQIEBgIFAAMBAwABAQQHAAAAAAMFAAgYAAkZAAoAAAADBQAIGAAJGQAKAQMAAQEDAAEFBQAPGAASGQATKgAQKwARAAAAAAAFBQAPGAASGQATKgAQKwARBgIBBwgBCAsBCQwBCg0BDA8BDREEDhIFDxQBEBYEERcGFBgBFRkBFhoEGh0HGx4LHB8CHSACHiECHyICICMCISUCIicEIygMJCoCJSwEJi0NJy4CKC8CKTAELDMOLTQU"
+}
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -59,7 +67,9 @@ export interface PrismaClientConstructor {
    * Type-safe database client for TypeScript
    * @example
    * ```
-   * const prisma = new PrismaClient()
+   * const prisma = new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
    * // Fetch zero or more Links
    * const links = await prisma.link.findMany()
    * ```
@@ -72,7 +82,7 @@ export interface PrismaClientConstructor {
     LogOpts extends LogOptions<Options> = LogOptions<Options>,
     OmitOpts extends Prisma.PrismaClientOptions['omit'] = Options extends { omit: infer U } ? U : Prisma.PrismaClientOptions['omit'],
     ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
-  >(options: Prisma.Subset<Options, Prisma.PrismaClientOptions> ): PrismaClient<LogOpts, OmitOpts, ExtArgs>
+  >(options: Prisma.PrismaClientConstructorArgs<Options>): PrismaClient<LogOpts, OmitOpts, ExtArgs>
 }
 
 /**
@@ -81,7 +91,9 @@ export interface PrismaClientConstructor {
  * Type-safe database client for TypeScript
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Links
  * const links = await prisma.link.findMany()
  * ```
@@ -91,7 +103,7 @@ export interface PrismaClientConstructor {
 
 export interface PrismaClient<
   in LogOpts extends Prisma.LogLevel = never,
-  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = undefined,
+  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = Prisma.PrismaClientOptions['omit'],
   in out ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > {
   [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['other'] }
@@ -166,9 +178,9 @@ export interface PrismaClient<
    * ])
    * ```
    * 
-   * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
-  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
+  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => runtime.Types.Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<R>
 

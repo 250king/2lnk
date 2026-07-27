@@ -1,8 +1,7 @@
 import { PasswordForm } from '@/component/password';
 import prisma from '@/util/database';
 import { env } from '@/util/env';
-import { Button } from '@heroui/button';
-import { Card, CardBody, CardFooter, CardHeader } from '@heroui/card';
+import { Button, Card } from '@heroui/react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
@@ -54,19 +53,19 @@ const Page = async ({
     if (link.expiresAt && link.expiresAt < new Date()) {
         return (
             <Card className="w-full max-w-sm shadow-lg">
-                <CardHeader className="flex flex-col gap-1">
+                <Card.Header className="flex flex-col gap-1">
                     <h1 className="text-lg font-bold">该链接已过期</h1>
-                </CardHeader>
-                <CardBody>
-                    <p className="text-default-600 text-sm leading-relaxed">请联系管理员获取更多信息，或返回至官网。</p>
-                </CardBody>
-                <CardFooter className="justify-end">
+                </Card.Header>
+                <Card.Content>
+                    <p className="text-muted text-sm leading-relaxed">请联系管理员获取更多信息，或返回至官网。</p>
+                </Card.Content>
+                <Card.Footer className="justify-end">
                     <Link href="https://250king.top">
-                        <Button color="primary" size="sm" variant="flat">
+                        <Button size="sm" variant="tertiary">
                             前往官网
                         </Button>
                     </Link>
-                </CardFooter>
+                </Card.Footer>
             </Card>
         );
     }

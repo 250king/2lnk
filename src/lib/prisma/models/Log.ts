@@ -206,7 +206,7 @@ export type LogGroupByOutputType = {
   _max: LogMaxAggregateOutputType | null
 }
 
-type GetLogGroupByPayload<T extends LogGroupByArgs> = Prisma.PrismaPromise<
+export type GetLogGroupByPayload<T extends LogGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LogGroupByOutputType, T['by']> &
       {
@@ -442,6 +442,14 @@ export type LogUncheckedUpdateManyWithoutLinkNestedInput = {
   update?: Prisma.LogUpdateWithWhereUniqueWithoutLinkInput | Prisma.LogUpdateWithWhereUniqueWithoutLinkInput[]
   updateMany?: Prisma.LogUpdateManyWithWhereWithoutLinkInput | Prisma.LogUpdateManyWithWhereWithoutLinkInput[]
   deleteMany?: Prisma.LogScalarWhereInput | Prisma.LogScalarWhereInput[]
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type LogCreateWithoutLinkInput = {
@@ -1231,6 +1239,11 @@ export type LogFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Skip the first `n` Logs.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Logs.
+   */
   distinct?: Prisma.LogScalarFieldEnum | Prisma.LogScalarFieldEnum[]
 }
 

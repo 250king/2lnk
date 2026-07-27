@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
         "next-env.d.ts",
     ]),
     prettierConfig,
+    {
+        rules: {
+            "@next/next/no-img-element": "off",
+        },
+    }
 ]);
 
 export default eslintConfig;

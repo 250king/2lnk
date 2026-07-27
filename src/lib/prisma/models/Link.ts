@@ -20,23 +20,13 @@ export type LinkModel = runtime.Types.Result.DefaultSelection<Prisma.$LinkPayloa
 
 export type AggregateLink = {
   _count: LinkCountAggregateOutputType | null
-  _avg: LinkAvgAggregateOutputType | null
-  _sum: LinkSumAggregateOutputType | null
   _min: LinkMinAggregateOutputType | null
   _max: LinkMaxAggregateOutputType | null
 }
 
-export type LinkAvgAggregateOutputType = {
-  userId: number | null
-}
-
-export type LinkSumAggregateOutputType = {
-  userId: number | null
-}
-
 export type LinkMinAggregateOutputType = {
   id: string | null
-  userId: number | null
+  userId: string | null
   url: string | null
   slug: string | null
   password: string | null
@@ -46,7 +36,7 @@ export type LinkMinAggregateOutputType = {
 
 export type LinkMaxAggregateOutputType = {
   id: string | null
-  userId: number | null
+  userId: string | null
   url: string | null
   slug: string | null
   password: string | null
@@ -65,14 +55,6 @@ export type LinkCountAggregateOutputType = {
   _all: number
 }
 
-
-export type LinkAvgAggregateInputType = {
-  userId?: true
-}
-
-export type LinkSumAggregateInputType = {
-  userId?: true
-}
 
 export type LinkMinAggregateInputType = {
   id?: true
@@ -143,18 +125,6 @@ export type LinkAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: LinkAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: LinkSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: LinkMinAggregateInputType
@@ -185,28 +155,24 @@ export type LinkGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: LinkCountAggregateInputType | true
-  _avg?: LinkAvgAggregateInputType
-  _sum?: LinkSumAggregateInputType
   _min?: LinkMinAggregateInputType
   _max?: LinkMaxAggregateInputType
 }
 
 export type LinkGroupByOutputType = {
   id: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password: string | null
   createdAt: Date
   expiresAt: Date | null
   _count: LinkCountAggregateOutputType | null
-  _avg: LinkAvgAggregateOutputType | null
-  _sum: LinkSumAggregateOutputType | null
   _min: LinkMinAggregateOutputType | null
   _max: LinkMaxAggregateOutputType | null
 }
 
-type GetLinkGroupByPayload<T extends LinkGroupByArgs> = Prisma.PrismaPromise<
+export type GetLinkGroupByPayload<T extends LinkGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LinkGroupByOutputType, T['by']> &
       {
@@ -226,7 +192,7 @@ export type LinkWhereInput = {
   OR?: Prisma.LinkWhereInput[]
   NOT?: Prisma.LinkWhereInput | Prisma.LinkWhereInput[]
   id?: Prisma.StringFilter<"Link"> | string
-  userId?: Prisma.IntFilter<"Link"> | number
+  userId?: Prisma.StringFilter<"Link"> | string
   url?: Prisma.StringFilter<"Link"> | string
   slug?: Prisma.StringFilter<"Link"> | string
   password?: Prisma.StringNullableFilter<"Link"> | string | null
@@ -253,7 +219,7 @@ export type LinkWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.LinkWhereInput | Prisma.LinkWhereInput[]
   OR?: Prisma.LinkWhereInput[]
   NOT?: Prisma.LinkWhereInput | Prisma.LinkWhereInput[]
-  userId?: Prisma.IntFilter<"Link"> | number
+  userId?: Prisma.StringFilter<"Link"> | string
   url?: Prisma.StringFilter<"Link"> | string
   createdAt?: Prisma.DateTimeFilter<"Link"> | Date | string
   expiresAt?: Prisma.DateTimeNullableFilter<"Link"> | Date | string | null
@@ -269,10 +235,8 @@ export type LinkOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.LinkCountOrderByAggregateInput
-  _avg?: Prisma.LinkAvgOrderByAggregateInput
   _max?: Prisma.LinkMaxOrderByAggregateInput
   _min?: Prisma.LinkMinOrderByAggregateInput
-  _sum?: Prisma.LinkSumOrderByAggregateInput
 }
 
 export type LinkScalarWhereWithAggregatesInput = {
@@ -280,7 +244,7 @@ export type LinkScalarWhereWithAggregatesInput = {
   OR?: Prisma.LinkScalarWhereWithAggregatesInput[]
   NOT?: Prisma.LinkScalarWhereWithAggregatesInput | Prisma.LinkScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Link"> | string
-  userId?: Prisma.IntWithAggregatesFilter<"Link"> | number
+  userId?: Prisma.StringWithAggregatesFilter<"Link"> | string
   url?: Prisma.StringWithAggregatesFilter<"Link"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Link"> | string
   password?: Prisma.StringNullableWithAggregatesFilter<"Link"> | string | null
@@ -290,7 +254,7 @@ export type LinkScalarWhereWithAggregatesInput = {
 
 export type LinkCreateInput = {
   id?: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password?: string | null
@@ -301,7 +265,7 @@ export type LinkCreateInput = {
 
 export type LinkUncheckedCreateInput = {
   id?: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password?: string | null
@@ -312,7 +276,7 @@ export type LinkUncheckedCreateInput = {
 
 export type LinkUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -323,7 +287,7 @@ export type LinkUpdateInput = {
 
 export type LinkUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -334,7 +298,7 @@ export type LinkUncheckedUpdateInput = {
 
 export type LinkCreateManyInput = {
   id?: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password?: string | null
@@ -344,7 +308,7 @@ export type LinkCreateManyInput = {
 
 export type LinkUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -354,7 +318,7 @@ export type LinkUpdateManyMutationInput = {
 
 export type LinkUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -370,10 +334,6 @@ export type LinkCountOrderByAggregateInput = {
   password?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
-}
-
-export type LinkAvgOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
 }
 
 export type LinkMaxOrderByAggregateInput = {
@@ -396,10 +356,6 @@ export type LinkMinOrderByAggregateInput = {
   expiresAt?: Prisma.SortOrder
 }
 
-export type LinkSumOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
-}
-
 export type LinkScalarRelationFilter = {
   is?: Prisma.LinkWhereInput
   isNot?: Prisma.LinkWhereInput
@@ -407,14 +363,6 @@ export type LinkScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -445,7 +393,7 @@ export type LinkUpdateOneRequiredWithoutLogsNestedInput = {
 
 export type LinkCreateWithoutLogsInput = {
   id?: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password?: string | null
@@ -455,7 +403,7 @@ export type LinkCreateWithoutLogsInput = {
 
 export type LinkUncheckedCreateWithoutLogsInput = {
   id?: string
-  userId: number
+  userId: string
   url: string
   slug: string
   password?: string | null
@@ -481,7 +429,7 @@ export type LinkUpdateToOneWithWhereWithoutLogsInput = {
 
 export type LinkUpdateWithoutLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -491,7 +439,7 @@ export type LinkUpdateWithoutLogsInput = {
 
 export type LinkUncheckedUpdateWithoutLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -587,7 +535,7 @@ export type $LinkPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: number
+    userId: string
     url: string
     slug: string
     password: string | null
@@ -1018,7 +966,7 @@ export interface Prisma__LinkClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface LinkFieldRefs {
   readonly id: Prisma.FieldRef<"Link", 'String'>
-  readonly userId: Prisma.FieldRef<"Link", 'Int'>
+  readonly userId: Prisma.FieldRef<"Link", 'String'>
   readonly url: Prisma.FieldRef<"Link", 'String'>
   readonly slug: Prisma.FieldRef<"Link", 'String'>
   readonly password: Prisma.FieldRef<"Link", 'String'>
@@ -1220,6 +1168,11 @@ export type LinkFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Links.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Links.
+   */
   distinct?: Prisma.LinkScalarFieldEnum | Prisma.LinkScalarFieldEnum[]
 }
 
