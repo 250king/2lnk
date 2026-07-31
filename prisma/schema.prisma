@@ -13,6 +13,14 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id    String @id @default(cuid(2))
+  refId String @unique
+
+  links Link[]
+  keys  Key[]
+}
+
 model Link {
   id        String    @id @default(cuid(2))
   userId    String
@@ -20,8 +28,10 @@ model Link {
   slug      String    @unique
   password  String?   @unique
   createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
   expiresAt DateTime?
   logs      Log[]
+  user      User?     @relation(references: [id], fields: [userId])
 }
 
 model Log {
@@ -33,4 +43,14 @@ model Log {
   userAgent String
   createdAt DateTime @default(now())
   link      Link     @relation(fields: [linkId], references: [id])
+}
+
+model Key {
+  id        String    @id @default(cuid(2))
+  userId    String
+  token     String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  expiresAt DateTime?
+  user      User      @relation(references: [id], fields: [userId])
 }

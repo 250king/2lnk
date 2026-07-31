@@ -1,9 +1,10 @@
+import { Footer } from '@/component/footer';
+import { Layout } from '@/component/layout';
 import { PasswordForm } from '@/component/password';
 import prisma from '@/util/database';
 import { env } from '@/util/env';
-import { Button, Card } from '@heroui/react';
+import { Card } from '@heroui/react';
 import { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import React from 'react';
 
@@ -52,27 +53,32 @@ const Page = async ({
     }
     if (link.expiresAt && link.expiresAt < new Date()) {
         return (
-            <Card className="w-full max-w-sm shadow-lg">
-                <Card.Header className="flex flex-col gap-1">
-                    <h1 className="text-lg font-bold">该链接已过期</h1>
-                </Card.Header>
-                <Card.Content>
-                    <p className="text-muted text-sm leading-relaxed">请联系管理员获取更多信息，或返回至官网。</p>
-                </Card.Content>
-                <Card.Footer className="justify-end">
-                    <Link href="https://250king.top">
-                        <Button size="sm" variant="tertiary">
-                            前往官网
-                        </Button>
-                    </Link>
-                </Card.Footer>
-            </Card>
+            <Layout>
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
+                    <Card className="w-full max-w-sm shadow-lg">
+                        <Card.Header className="flex flex-col gap-1">
+                            <h1 className="text-lg text-center">该链接已过期</h1>
+                        </Card.Header>
+                        <Card.Content>
+                            <p className="text-muted text-sm leading-relaxed">请联系管理员获取更多信息。</p>
+                        </Card.Content>
+                    </Card>
+                    <Footer />
+                </div>
+            </Layout>
         );
     }
     if (!link.password) {
         return redirect(link.url);
     }
-    return <PasswordForm captchaKey={env.RECAPTCHA_KEY} slug={slug} />;
+    return (
+        <Layout>
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
+                <PasswordForm captchaKey={env.RECAPTCHA_KEY} slug={slug} />
+                <Footer />
+            </div>
+        </Layout>
+    );
 };
 
 export default Page;

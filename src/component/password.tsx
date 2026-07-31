@@ -1,6 +1,6 @@
 'use client';
 import { verifyPassword } from '@/action/password';
-import { Button, Card, Input, Label, Spinner, TextField, toast } from '@heroui/react';
+import { Button, Card, Form, Input, Label, Spinner, TextField, toast } from '@heroui/react';
 import { ReCaptchaProvider, useGoogleReCaptcha } from '@wojtekmaj/react-recaptcha-v3';
 import { useRouter } from 'next/navigation';
 import React from 'react';
@@ -9,12 +9,12 @@ const Component = ({ slug }: { slug: string }) => {
     const [loading, setLoading] = React.useState(false);
     const { executeRecaptcha } = useGoogleReCaptcha();
     const router = useRouter();
-    const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
+    const onSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (loading) {
             return;
         }
-        const form = e.target;
+        const form = e.currentTarget;
         const data = new FormData(form);
         const password = btoa(data.get('password') as string);
         setLoading(true);
@@ -46,24 +46,25 @@ const Component = ({ slug }: { slug: string }) => {
 
     return (
         <Card className="w-full max-w-sm shadow-lg">
-            <form onSubmit={onSubmit}>
-                <Card.Header className="flex flex-col gap-1">
-                    <Card.Title className="text-lg">该链接受到密码保护</Card.Title>
-                </Card.Header>
+            <Card.Header className="flex flex-col gap-1">
+                <Card.Title className="text-lg text-center">该链接受到密码保护</Card.Title>
+            </Card.Header>
+            <Form onSubmit={onSubmit} className="flex flex-col gap-4">
                 <Card.Content>
-                    <TextField fullWidth className="mt-4" isDisabled={loading} isRequired name="password" type="password">
+                    <TextField
+                        fullWidth
+                        isDisabled={loading}
+                        isRequired
+                        variant="secondary"
+                        name="password"
+                        type="password"
+                    >
                         <Label>密码</Label>
                         <Input fullWidth />
                     </TextField>
                 </Card.Content>
                 <Card.Footer className="justify-end">
-                    <Button
-                        size="sm"
-                        variant="tertiary"
-                        type="submit"
-                        isDisabled={loading}
-                        isPending={loading}
-                    >
+                    <Button type="submit" isDisabled={loading} isPending={loading}>
                         {({ isPending }) => (
                             <>
                                 {isPending && <Spinner color="current" size="sm" />}
@@ -72,7 +73,7 @@ const Component = ({ slug }: { slug: string }) => {
                         )}
                     </Button>
                 </Card.Footer>
-            </form>
+            </Form>
         </Card>
     );
 };
