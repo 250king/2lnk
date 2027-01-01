@@ -16,6 +16,7 @@ import (
 	"github.com/250king/2lnk/services/api/internal/config"
 	"github.com/250king/2lnk/services/api/internal/database"
 	"github.com/250king/2lnk/services/api/internal/httpapi"
+	"github.com/250king/2lnk/services/api/internal/links"
 )
 
 func main() {
@@ -44,6 +45,7 @@ func run(logger *slog.Logger) error {
 
 	router := httpapi.NewRouter(httpapi.Dependencies{
 		DB:     pool,
+		Links:  links.NewStore(pool),
 		Logger: logger,
 	})
 

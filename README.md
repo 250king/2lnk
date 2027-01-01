@@ -3,7 +3,7 @@
 短链平台，代码以 monorepo 管理，运行时拆分为两个独立部署的服务：
 
 - `apps/web/`：面向短链访问者的全栈应用（React Router v7 框架模式 + HeroUI v3 + Tailwind CSS v4）
-- `services/api/`：Go 微服务（独立 `go.mod`，Gin + pgx，位于 API Gateway 之后，目前为服务骨架）
+- `services/api/`：Go 微服务（独立 `go.mod`，Gin + pgx，位于 API Gateway 之后，提供链接管理与访问日志查询接口）
 - `prisma/`：共享数据库 schema 与 migrations（PostgreSQL）
 - `deploy/`：Web / API 的 Dockerfile 与 `docker-compose.yml`
 - `Makefile`：跨语言统一命令入口
@@ -28,7 +28,7 @@ cd services/api
 go run ./cmd/api
 ```
 
-API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`，提供 `GET /healthz` 与 `GET /readyz`。
+API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`。除 `GET /healthz`、`GET /readyz` 外，提供 `/api/v1/links` 链接 CRUD 与 `/api/v1/links/{id}/logs` 访问日志查询；接口信任 API Gateway 注入的 `X-User-Id` 请求头，详细说明见 `services/api/README.md`。
 
 GeoIP 位置解析使用 MaxMind `.mmdb` 本地库：默认在服务启动阶段（React Router 开始监听之前）自动下载到仓库根目录 `data/`（Docker 镜像为 `/app/.cache/geoip` 命名卷 `geoip_cache`），最长等待 3 分钟，超时或网络失败时继续在后台下载并先启动服务；同时每天在 `GEOIP_UPDATE_HOUR`（默认 4 点，本地时区）自动更新，无需手动放置文件。也可以设置 `GEOIP_DB_PATH` 手动指定已有 `.mmdb` 文件（设置后不再自动下载/更新），或用 `GEOIP_CACHE_DIR` 修改自动管理目录；保留旧库直到新库校验通过。
 
