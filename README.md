@@ -28,7 +28,7 @@ cd services/api
 go run ./cmd/api
 ```
 
-API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`。除 `GET /healthz`、`GET /readyz` 外，提供 `/links` 链接 CRUD 与 `/links/{id}/logs` 访问日志查询（对外由 API Gateway 映射为 `/api/v1/links`）；接口信任 API Gateway 注入的 `X-User-Id` 请求头，详细说明见 `services/api/README.md`。
+API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`。除 `GET /healthz`、`GET /readyz` 外，提供 `/links` 链接 CRUD 与 `/links/{id}/logs` 访问日志查询（对外由 API Gateway 映射为 `/api/v1/links`）；接口当前信任 `X-User-Id` 请求头（API Gateway 尚未接入，可先在专网 / 内网直接使用，但禁止公网暴露，详见 `services/api/README.md`）。
 
 GeoIP 位置解析使用 MaxMind `.mmdb` 本地库：默认在服务启动阶段（React Router 开始监听之前）自动下载到仓库根目录 `data/`（Docker 镜像为 `/app/.cache/geoip` 命名卷 `geoip_cache`），最长等待 3 分钟，超时或网络失败时继续在后台下载并先启动服务；同时每天在 `GEOIP_UPDATE_HOUR`（默认 4 点，本地时区）自动更新，无需手动放置文件。也可以设置 `GEOIP_DB_PATH` 手动指定已有 `.mmdb` 文件（设置后不再自动下载/更新），或用 `GEOIP_CACHE_DIR` 修改自动管理目录；保留旧库直到新库校验通过。
 
