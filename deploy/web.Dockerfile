@@ -32,8 +32,12 @@ ENV NODE_ENV=production
 ENV TZ=Asia/Shanghai
 ENV HOST=0.0.0.0
 ENV PORT=3000
+ENV GEOIP_CACHE_DIR=/app/.cache/geoip
 
-RUN addgroup -S nodejs -g 1001 && adduser -S nextjs -u 1001
+RUN addgroup -S nodejs -g 1001 \
+    && adduser -S nextjs -u 1001 \
+    && mkdir -p /app/.cache/geoip \
+    && chown -R nextjs:nodejs /app/.cache
 
 COPY --from=prod-deps --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/package.json ./apps/web/package.json

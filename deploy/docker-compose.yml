@@ -45,13 +45,17 @@ services:
             RECAPTCHA_KEY: ${RECAPTCHA_KEY:-}
             RECAPTCHA_SECRET: ${RECAPTCHA_SECRET:-}
             RECORD_NUM: ${RECORD_NUM:-}
+            GEOIP_CACHE_DIR: /app/.cache/geoip
+            GEOIP_UPDATE_HOUR: ${GEOIP_UPDATE_HOUR:-4}
         depends_on:
             db:
                 condition: service_healthy
         volumes:
             - ../data:/app/data:ro
+            - geoip_cache:/app/.cache/geoip
         ports:
             - '${WEB_PORT:-3000}:3000'
 
 volumes:
     postgres_data:
+    geoip_cache:

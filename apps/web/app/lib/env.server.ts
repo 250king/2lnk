@@ -17,6 +17,8 @@ export const envSchema = z.object({
     RECAPTCHA_KEY: z.string(),
     RECAPTCHA_SECRET: z.string(),
     GEOIP_DB_PATH: z.string().optional(),
+    GEOIP_CACHE_DIR: z.string().optional(),
+    GEOIP_UPDATE_HOUR: z.string().optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

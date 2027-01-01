@@ -81,7 +81,7 @@
 ## 6. 当前项目状态
 
 - Web 已从 Next.js 迁移为 React Router v7 全栈应用（Vite、HeroUI v3、Tailwind CSS v4）
-- 访问统计已补齐 `clientType`、`deviceType`、`os`、`browser` 字段，并支持 MaxMind `.mmdb` 本地 GeoIP 解析
+- 访问统计已补齐 `clientType`、`deviceType`、`os`、`browser` 字段，并支持 MaxMind `.mmdb` 本地 GeoIP 解析（自动下载 + 每日定时更新）
 - Go API 骨架已搭建（Gin + pgx，提供 `/healthz` 与 `/readyz`），暂无业务接口
 - Prisma 7 + `@prisma/adapter-pg`，Prisma Client 生成到 `apps/web/app/lib/prisma`
 - 已安装的 OpenCode skills：`heroui-react`、`heroui-theming`、`react-router`、`prisma-cli`、`prisma-client-api`、`prisma-orm-setup`、`prisma-driver-adapter-implementation`

@@ -6,6 +6,8 @@
 **/build
 **/dist
 services/api/bin
+**/*.mmdb
+data
 **/.env
 **/.env.*
 .heroui-docs

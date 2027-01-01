@@ -14,6 +14,7 @@ import { Footer } from '~/components/Footer';
 import { MessageCard } from '~/components/MessageCard';
 import { PageLayout } from '~/components/PageLayout';
 import { env } from '~/lib/env.server';
+import { warmupGeoip } from '~/lib/geoip.server';
 import { NO_STORE_HEADERS } from '~/lib/headers';
 import './globals.css';
 
@@ -29,6 +30,7 @@ export function headers() {
 }
 
 export async function loader() {
+    warmupGeoip();
     return {
         recordNum: env.RECORD_NUM || null,
     };

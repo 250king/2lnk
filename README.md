@@ -30,7 +30,7 @@ go run ./cmd/api
 
 API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`，提供 `GET /healthz` 与 `GET /readyz`。
 
-GeoIP 位置解析使用 MaxMind `.mmdb` 本地库：把 `GeoLite2-City.mmdb` / `GeoLite2-Country.mmdb` 放到仓库根目录 `data/` 下，或在 `.env` 中配置 `GEOIP_DB_PATH`；库文件缺失时会自动跳过地理位置解析。
+GeoIP 位置解析使用 MaxMind `.mmdb` 本地库：默认由程序启动时自动下载到仓库根目录 `data/`（Docker 镜像为 `/app/.cache/geoip` 命名卷 `geoip_cache`），并在每天 `GEOIP_UPDATE_HOUR`（默认 4 点，本地时区）自动更新，无需手动放置文件。也可以设置 `GEOIP_DB_PATH` 手动指定已有 `.mmdb` 文件（设置后不再自动下载/更新），或用 `GEOIP_CACHE_DIR` 修改自动管理目录；网络暂时不可用时自动跳过地理位置解析并保留旧库，稍后自动重试。
 
 ## 常用命令
 
