@@ -115,12 +115,12 @@ func TestLinkRoutesRequireUserID(t *testing.T) {
 		method string
 		path   string
 	}{
-		{http.MethodPost, "/api/v1/links"},
-		{http.MethodGet, "/api/v1/links"},
-		{http.MethodGet, "/api/v1/links/link_1"},
-		{http.MethodPatch, "/api/v1/links/link_1"},
-		{http.MethodDelete, "/api/v1/links/link_1"},
-		{http.MethodGet, "/api/v1/links/link_1/logs"},
+		{http.MethodPost, "/links"},
+		{http.MethodGet, "/links"},
+		{http.MethodGet, "/links/link_1"},
+		{http.MethodPatch, "/links/link_1"},
+		{http.MethodDelete, "/links/link_1"},
+		{http.MethodGet, "/links/link_1/logs"},
 	}
 
 	for _, tc := range requests {
@@ -135,7 +135,7 @@ func TestLinkRoutesRequireUserID(t *testing.T) {
 		})
 	}
 
-	rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links", strings.Repeat("x", maxUserIDLength+1), "")
+	rec := performJSONRequest(t, router, http.MethodGet, "/links", strings.Repeat("x", maxUserIDLength+1), "")
 	if rec.Code != http.StatusUnauthorized {
 		t.Fatalf("expected long X-User-Id to be rejected with 401, got %d", rec.Code)
 	}
@@ -165,7 +165,7 @@ func TestCreateLink(t *testing.T) {
 		t,
 		router,
 		http.MethodPost,
-		"/api/v1/links",
+		"/links",
 		" user_1 ",
 		`{"url":"https://example.com/path?q=1","password":"s3cret","expiresAt":"2028-01-01T08:00:00+08:00"}`,
 	)
@@ -233,7 +233,7 @@ func TestCreateLinkValidationErrors(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			rec := performJSONRequest(t, router, http.MethodPost, "/api/v1/links", "user_1", tc.body)
+			rec := performJSONRequest(t, router, http.MethodPost, "/links", "user_1", tc.body)
 			if rec.Code != http.StatusBadRequest {
 				t.Fatalf("expected 400, got %d: %s", rec.Code, rec.Body.String())
 			}
@@ -262,7 +262,7 @@ func TestCreateLinkStoreErrors(t *testing.T) {
 				return links.Link{}, tc.storeErr
 			}
 			router := newLinksTestRouter(store)
-			rec := performJSONRequest(t, router, http.MethodPost, "/api/v1/links", "user_1", `{"url":"https://example.com"}`)
+			rec := performJSONRequest(t, router, http.MethodPost, "/links", "user_1", `{"url":"https://example.com"}`)
 			if rec.Code != tc.wantStatus {
 				t.Fatalf("expected %d, got %d: %s", tc.wantStatus, rec.Code, rec.Body.String())
 			}
@@ -288,7 +288,7 @@ func TestListLinks(t *testing.T) {
 	}
 
 	router := newLinksTestRouter(store)
-	rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links?limit=2&offset=3", "user_1", "")
+	rec := performJSONRequest(t, router, http.MethodGet, "/links?limit=2&offset=3", "user_1", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -320,7 +320,7 @@ func TestListLinksEmptyAndPaginationErrors(t *testing.T) {
 	}
 	router := newLinksTestRouter(store)
 
-	rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links", "user_1", "")
+	rec := performJSONRequest(t, router, http.MethodGet, "/links", "user_1", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d", rec.Code)
 	}
@@ -330,7 +330,7 @@ func TestListLinksEmptyAndPaginationErrors(t *testing.T) {
 
 	for _, query := range []string{"limit=0", "limit=101", "limit=abc", "offset=-1", "offset=abc"} {
 		t.Run(query, func(t *testing.T) {
-			rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links?"+query, "user_1", "")
+			rec := performJSONRequest(t, router, http.MethodGet, "/links?"+query, "user_1", "")
 			if rec.Code != http.StatusBadRequest {
 				t.Fatalf("expected 400, got %d: %s", rec.Code, rec.Body.String())
 			}
@@ -349,7 +349,7 @@ func TestGetLink(t *testing.T) {
 	}
 	router := newLinksTestRouter(store)
 
-	rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links/link_1", "user_1", "")
+	rec := performJSONRequest(t, router, http.MethodGet, "/links/link_1", "user_1", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -360,7 +360,7 @@ func TestGetLink(t *testing.T) {
 	store.get = func(context.Context, string, string) (links.Link, error) {
 		return links.Link{}, links.ErrNotFound
 	}
-	rec = performJSONRequest(t, router, http.MethodGet, "/api/v1/links/missing", "user_1", "")
+	rec = performJSONRequest(t, router, http.MethodGet, "/links/missing", "user_1", "")
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("expected 404, got %d", rec.Code)
 	}
@@ -390,7 +390,7 @@ func TestUpdateLink(t *testing.T) {
 		t,
 		router,
 		http.MethodPatch,
-		"/api/v1/links/link_1",
+		"/links/link_1",
 		"user_1",
 		`{"url":"https://new.example/x","slug":"new_slug","password":null,"expiresAt":null}`,
 	)
@@ -423,7 +423,7 @@ func TestUpdateLinkPasswordHashAndValidation(t *testing.T) {
 	}
 	router := newLinksTestRouter(store)
 
-	rec := performJSONRequest(t, router, http.MethodPatch, "/api/v1/links/link_1", "user_1", `{"password":"newpass"}`)
+	rec := performJSONRequest(t, router, http.MethodPatch, "/links/link_1", "user_1", `{"password":"newpass"}`)
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -445,7 +445,7 @@ func TestUpdateLinkPasswordHashAndValidation(t *testing.T) {
 	}
 	for _, body := range invalidBodies {
 		t.Run(body, func(t *testing.T) {
-			rec := performJSONRequest(t, router, http.MethodPatch, "/api/v1/links/link_1", "user_1", body)
+			rec := performJSONRequest(t, router, http.MethodPatch, "/links/link_1", "user_1", body)
 			if rec.Code != http.StatusBadRequest {
 				t.Fatalf("expected 400, got %d: %s", rec.Code, rec.Body.String())
 			}
@@ -463,7 +463,7 @@ func TestUpdateLinkPasswordHashAndValidation(t *testing.T) {
 		store.update = func(context.Context, string, string, links.UpdateParams) (links.Link, error) {
 			return links.Link{}, tc.storeErr
 		}
-		rec := performJSONRequest(t, router, http.MethodPatch, "/api/v1/links/link_1", "user_1", `{"url":"https://example.com"}`)
+		rec := performJSONRequest(t, router, http.MethodPatch, "/links/link_1", "user_1", `{"url":"https://example.com"}`)
 		if rec.Code != tc.wantStatus || decodeBody(t, rec)["error"] != tc.wantError {
 			t.Fatalf("unexpected error response: %d %s", rec.Code, rec.Body.String())
 		}
@@ -479,7 +479,7 @@ func TestDeleteLink(t *testing.T) {
 	}
 	router := newLinksTestRouter(store)
 
-	rec := performJSONRequest(t, router, http.MethodDelete, "/api/v1/links/link_1", "user_1", "")
+	rec := performJSONRequest(t, router, http.MethodDelete, "/links/link_1", "user_1", "")
 	if rec.Code != http.StatusNoContent {
 		t.Fatalf("expected 204, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -493,7 +493,7 @@ func TestDeleteLink(t *testing.T) {
 	store.delete = func(context.Context, string, string) error {
 		return links.ErrNotFound
 	}
-	rec = performJSONRequest(t, router, http.MethodDelete, "/api/v1/links/missing", "user_1", "")
+	rec = performJSONRequest(t, router, http.MethodDelete, "/links/missing", "user_1", "")
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("expected 404, got %d", rec.Code)
 	}
@@ -538,7 +538,7 @@ func TestListLogs(t *testing.T) {
 	}
 	router := newLinksTestRouter(store)
 
-	rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links/link_1/logs?limit=10&offset=1", "user_1", "")
+	rec := performJSONRequest(t, router, http.MethodGet, "/links/link_1/logs?limit=10&offset=1", "user_1", "")
 	if rec.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
 	}
@@ -566,7 +566,7 @@ func TestListLogs(t *testing.T) {
 	}
 
 	for _, query := range []string{"limit=0", "offset=-1"} {
-		rec := performJSONRequest(t, router, http.MethodGet, "/api/v1/links/link_1/logs?"+query, "user_1", "")
+		rec := performJSONRequest(t, router, http.MethodGet, "/links/link_1/logs?"+query, "user_1", "")
 		if rec.Code != http.StatusBadRequest {
 			t.Fatalf("expected 400 for %s, got %d", query, rec.Code)
 		}
@@ -575,7 +575,7 @@ func TestListLogs(t *testing.T) {
 	store.listLogs = func(context.Context, string, string, int, int) ([]links.Log, int64, error) {
 		return nil, 0, links.ErrNotFound
 	}
-	rec = performJSONRequest(t, router, http.MethodGet, "/api/v1/links/missing/logs", "user_1", "")
+	rec = performJSONRequest(t, router, http.MethodGet, "/links/missing/logs", "user_1", "")
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("expected 404, got %d", rec.Code)
 	}

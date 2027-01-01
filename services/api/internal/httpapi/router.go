@@ -36,10 +36,7 @@ func NewRouter(deps Dependencies) *gin.Engine {
 	router.GET("/readyz", readinessHandler(deps.DB))
 
 	handler := &linkHandler{store: deps.Links, logger: deps.Logger}
-	api := router.Group("/api/v1")
-	api.Use(requireUserID())
-
-	linksGroup := api.Group("/links")
+	linksGroup := router.Group("/links", requireUserID())
 	linksGroup.POST("", handler.create)
 	linksGroup.GET("", handler.list)
 	linksGroup.GET("/:id", handler.get)

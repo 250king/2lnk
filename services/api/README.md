@@ -9,7 +9,8 @@ Go 微服务（独立 `go.mod`），位于 API Gateway 之后，为应用端提�
 API 不直接暴露公网，信任 API Gateway 注入的 `X-User-Id` 请求头（必填）：
 
 - Gateway 必须先移除客户端传入的 `X-User-Id`，再写入已认证用户 ID
-- 所有 `/api/v1/*` 接口要求 `X-User-Id` 非空，否则返回 `401`
+- 服务内部路由不带版本前缀，资源接口为 `/links`；对外由 Gateway 映射到 `/api/v1/links`（转发时剥离 `/api/v1` 前缀）
+- 所有 `/links` 接口要求 `X-User-Id` 非空，否则返回 `401`
 - 资源查询、更新、删除都会校验链接归属当前用户；非本人链接返回 `404`
 - 暂不使用 `Key` 表，统一 token 与开发者门户后续再设计
 
@@ -56,19 +57,21 @@ go run ./cmd/api
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| `POST` | `/api/v1/links` | 创建链接，成功返回 `201` |
-| `GET` | `/api/v1/links` | 当前用户的链接列表，支持 `limit` / `offset` |
-| `GET` | `/api/v1/links/{id}` | 链接详情 |
-| `PATCH` | `/api/v1/links/{id}` | 部分更新链接 |
-| `DELETE` | `/api/v1/links/{id}` | 删除链接及其访问日志，成功返回 `204` |
-| `GET` | `/api/v1/links/{id}/logs` | 链接访问日志列表，支持 `limit` / `offset` |
+| `POST` | `/links` | 创建链接，成功返回 `201` |
+| `GET` | `/links` | 当前用户的链接列表，支持 `limit` / `offset` |
+| `GET` | `/links/{id}` | 链接详情 |
+| `PATCH` | `/links/{id}` | 部分更新链接 |
+| `DELETE` | `/links/{id}` | 删除链接及其访问日志，成功返回 `204` |
+| `GET` | `/links/{id}/logs` | 链接访问日志列表，支持 `limit` / `offset` |
+
+> 对外访问地址由 API Gateway 决定，例如映射为 `https://api.250king.top/api/v1/links`；API 服务本身不包含 `/api/v1` 前缀。
 
 分页参数：`limit` 默认 `20`，范围 `1-100`；`offset` 默认 `0`，不能为负。
 
 ### 创建链接
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/links \
+curl -X POST http://localhost:8080/links \
   -H 'Content-Type: application/json' \
   -H 'X-User-Id: your-user-id' \
   -d '{
@@ -107,7 +110,7 @@ curl -X POST http://localhost:8080/api/v1/links \
 
 ### 更新链接
 
-`PATCH /api/v1/links/{id}` 支持部分更新：只传需要修改的字段，至少传一个字段。`password: null` 清除密码，`expiresAt: null` 清除过期时间；`url` 和 `slug` 不允许传 `null`。
+`PATCH /links/{id}` 支持部分更新：只传需要修改的字段，至少传一个字段。`password: null` 清除密码，`expiresAt: null` 清除过期时间；`url` 和 `slug` 不允许传 `null`。
 
 ```json
 {
