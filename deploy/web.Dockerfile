@@ -43,9 +43,10 @@ COPY --from=prod-deps --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/package.json ./apps/web/package.json
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/build ./apps/web/build
 COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/web/server ./apps/web/server
 
 WORKDIR /app/apps/web
 USER nextjs
 EXPOSE 3000
 
-CMD ["node", "/app/node_modules/@react-router/serve/bin.js", "./build/server/index.js"]
+CMD ["node", "./server/start.mjs", "./build/server/index.js"]

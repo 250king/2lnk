@@ -6,7 +6,7 @@
     "scripts": {
         "dev": "react-router dev",
         "build": "cross-env SKIP_ENV_VALIDATION=true react-router build",
-        "start": "react-router-serve ./build/server/index.js",
+        "start": "node ./server/start.mjs ./build/server/index.js",
         "typecheck": "react-router typegen && tsc",
         "lint": "eslint"
     },
