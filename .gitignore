@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -13,12 +13,19 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# react router
+/apps/web/.react-router/
+/apps/web/build/
 
 # production
 /build
+
+# go
+/services/api/bin/
+
+# geoip databases
+/data/*
+!/data/.gitkeep
 
 # misc
 .DS_Store
@@ -31,7 +38,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -40,7 +49,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-/src/generated/prisma
 .idea
 # heroui-agents-md
 .heroui-docs/

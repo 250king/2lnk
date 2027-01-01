@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 2lnk
 
-## Getting Started
+短链平台，代码以 monorepo 管理，运行时拆分为两个独立部署的服务：
 
-First, run the development server:
+- `apps/web/`：面向短链访问者的全栈应用（React Router v7 框架模式 + HeroUI v3 + Tailwind CSS v4）
+- `services/api/`：Go 微服务（独立 `go.mod`，Gin + pgx，位于 API Gateway 之后，目前为服务骨架）
+- `prisma/`：共享数据库 schema 与 migrations（PostgreSQL）
+- `deploy/`：Web / API 的 Dockerfile 与 `docker-compose.yml`
+- `Makefile`：跨语言统一命令入口
+
+## 本地开发
+
+Web 与 Prisma 需要 Node.js >= 20.9 与 npm；Go API 需要 Go >= 1.26。
 
 ```bash
+npm install
+cp .env.example .env   # 填写 DATABASE_URL、RECAPTCHA_KEY、RECAPTCHA_SECRET
+npm run prisma:generate
+npm run prisma:deploy
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 <http://localhost:3000>。
+如需本地运行 Go API（需本机已安装 Go）：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd services/api
+go run ./cmd/api
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+API 会自动读取仓库根目录 `.env` 中的 `DATABASE_URL`，默认监听 `http://localhost:8080`，提供 `GET /healthz` 与 `GET /readyz`。
 
-## Learn More
+GeoIP 位置解析使用 MaxMind `.mmdb` 本地库：把 `GeoLite2-City.mmdb` / `GeoLite2-Country.mmdb` 放到仓库根目录 `data/` 下，或在 `.env` 中配置 `GEOIP_DB_PATH`；库文件缺失时会自动跳过地理位置解析。
 
-To learn more about Next.js, take a look at the following resources:
+## 常用命令
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| 命令 | 说明 |
+| --- | --- |
+| `npm run dev` | 启动 Web 开发服务器 |
+| `npm run build` / `npm run start` | 构建 / 启动 Web 生产版本 |
+| `npm run lint` / `npm run typecheck -w @2lnk/web` | 代码检查 / 类型检查 |
+| `npm run prisma:generate` | 生成 Prisma Client 到 `apps/web/app/lib/prisma` |
+| `npm run prisma:migrate` | 开发环境创建 / 应用迁移 |
+| `npm run prisma:deploy` | 应用已有迁移 |
+| `npm run compose:up` | 用 Docker Compose 启动 PostgreSQL、API 与 Web |
+| `npm run compose:down` | 停止并移除 Compose 服务 |
+| `make api-dev` | 启动 Go API 开发服务 |
+| `make api-build` | 构建 Go API 二进制到 `services/api/bin/api` |
+| `make api-test` | 运行 Go API 测试 |
+| `make api-tidy` | 整理 Go 模块依赖 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+也可以使用 `Makefile` 中的对应目标（需要本机安装 `make`）。
 
-## Deploy on Vercel
+## 目录结构
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+2lnk/
+├── apps/
+│   └── web/                  # React Router 全栈应用
+├── services/
+│   └── api/                  # Go 微服务（独立 go.mod，Gin + pgx）
+├── prisma/                   # 共享数据库 schema 与 migrations
+├── deploy/                   # Dockerfile、docker-compose.yml
+├── Makefile
+├── package.json              # 根级脚本 / npm workspaces
+├── prisma.config.ts
+└── .env                      # 本地环境变量（不提交）
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+数据库 schema 与迁移统一由 Prisma 管理，Go 侧通过 `pgx` 访问同一数据库。

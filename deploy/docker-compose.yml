@@ -1,0 +1,57 @@
+name: 2lnk
+
+services:
+    db:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: ${POSTGRES_USER:-2lnk}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-2lnk}
+            POSTGRES_DB: ${POSTGRES_DB:-2lnk}
+        ports:
+            - '${DB_PORT:-5432}:5432'
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-2lnk} -d ${POSTGRES_DB:-2lnk}']
+            interval: 5s
+            timeout: 5s
+            retries: 10
+            start_period: 10s
+
+    api:
+        build:
+            context: ..
+            dockerfile: deploy/api.Dockerfile
+        restart: unless-stopped
+        environment:
+            DATABASE_URL: postgresql://${POSTGRES_USER:-2lnk}:${POSTGRES_PASSWORD:-2lnk}@db:5432/${POSTGRES_DB:-2lnk}
+            API_HOST: 0.0.0.0
+            API_PORT: 8080
+            GIN_MODE: release
+        depends_on:
+            db:
+                condition: service_healthy
+        ports:
+            - '${API_PORT:-8080}:8080'
+
+    web:
+        build:
+            context: ..
+            dockerfile: deploy/web.Dockerfile
+        restart: unless-stopped
+        environment:
+            DATABASE_URL: postgresql://${POSTGRES_USER:-2lnk}:${POSTGRES_PASSWORD:-2lnk}@db:5432/${POSTGRES_DB:-2lnk}
+            RECAPTCHA_KEY: ${RECAPTCHA_KEY:-}
+            RECAPTCHA_SECRET: ${RECAPTCHA_SECRET:-}
+            RECORD_NUM: ${RECORD_NUM:-}
+        depends_on:
+            db:
+                condition: service_healthy
+        volumes:
+            - ../data:/app/data:ro
+        ports:
+            - '${WEB_PORT:-3000}:3000'
+
+volumes:
+    postgres_data:
